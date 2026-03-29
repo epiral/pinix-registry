@@ -52,7 +52,7 @@ func TestRegistryPublishSearchAndDownload(t *testing.T) {
 
 	searchReq, _ := http.NewRequest(http.MethodGet, ts.URL+"/search?q=test", nil)
 	searchResp := doJSONRequest[SearchResponse](t, searchReq, http.StatusOK)
-	if searchResp.Total != 1 || len(searchResp.Results) != 1 {
+	if searchResp.Total != 1 || len(searchResp.Packages) != 1 {
 		t.Fatalf("unexpected search response: %#v", searchResp)
 	}
 

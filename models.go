@@ -93,8 +93,8 @@ type VersionResponse struct {
 }
 
 type SearchResponse struct {
-	Results []SearchResult `json:"results"`
-	Total   int            `json:"total"`
+	Packages []SearchResult `json:"packages"`
+	Total    int            `json:"total"`
 }
 
 type SearchResult struct {

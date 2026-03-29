@@ -601,13 +601,13 @@ func parseTarballVersion(name, fileName string) (string, bool) {
 	return version, version != ""
 }
 
-func decodeAuthor(value string) any {
+func decodeAuthor(value string) string {
 	if strings.TrimSpace(value) == "" {
-		return nil
+		return ""
 	}
-	var decoded any
+	var decoded string
 	if err := json.Unmarshal([]byte(value), &decoded); err != nil {
-		return nil
+		return strings.TrimSpace(value)
 	}
 	return decoded
 }

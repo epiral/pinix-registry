@@ -16,23 +16,33 @@ import (
 
 var semverPattern = regexp.MustCompile(`^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$`)
 
+type CommandInfo struct {
+	Name        string `json:"name"`
+	Description string `json:"description,omitempty"`
+	Input       string `json:"input,omitempty"`
+	Output      string `json:"output,omitempty"`
+}
+
+type DependencySpec struct {
+	Package string `json:"package,omitempty"`
+	Version string `json:"version,omitempty"`
+}
+
 type PinixManifest struct {
-	Name         string                 `json:"name"`
-	Version      string                 `json:"version"`
-	Type         string                 `json:"type"`
-	Description  string                 `json:"description"`
-	Domain       string                 `json:"domain,omitempty"`
-	Runtime      string                 `json:"runtime,omitempty"`
-	Main         string                 `json:"main,omitempty"`
-	Web          string                 `json:"web,omitempty"`
-	Commands     []map[string]any       `json:"commands"`
-	Dependencies map[string]string      `json:"dependencies,omitempty"`
-	Install      map[string]any         `json:"install,omitempty"`
-	Connect      string                 `json:"connect,omitempty"`
-	License      string                 `json:"license,omitempty"`
-	Repository   string                 `json:"repository,omitempty"`
-	Author       map[string]any         `json:"author,omitempty"`
-	Extra        map[string]interface{} `json:"-"`
+	Name         string                        `json:"name"`
+	Version      string                        `json:"version"`
+	Type         string                        `json:"type"`
+	Description  string                        `json:"description"`
+	Domain       string                        `json:"domain,omitempty"`
+	Runtime      string                        `json:"runtime,omitempty"`
+	Main         string                        `json:"main,omitempty"`
+	Web          string                        `json:"web,omitempty"`
+	Commands     []CommandInfo                 `json:"commands"`
+	Dependencies map[string]DependencySpec     `json:"dependencies,omitempty"`
+	Patterns     []string                      `json:"patterns,omitempty"`
+	License      string                        `json:"license,omitempty"`
+	Repository   string                        `json:"repository,omitempty"`
+	Author       string                        `json:"author,omitempty"`
 }
 
 type PublishPayload struct {
@@ -60,7 +70,7 @@ type RegistryPackageDocument struct {
 	Type        string                             `json:"type"`
 	Description string                             `json:"description"`
 	Domain      string                             `json:"domain,omitempty"`
-	Author      any                                `json:"author,omitempty"`
+	Author      string                             `json:"author,omitempty"`
 	License     string                             `json:"license,omitempty"`
 	Repository  string                             `json:"repository,omitempty"`
 	Readme      string                             `json:"readme"`

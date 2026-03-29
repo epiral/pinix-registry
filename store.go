@@ -290,7 +290,7 @@ func (s *Store) UpsertPackage(owner UserRecord, payload PublishPayload) (Package
 	}
 
 	authorJSON := ""
-	if payload.Manifest.Author != nil {
+	if payload.Manifest.Author != "" {
 		encoded, err := jsonMarshal(payload.Manifest.Author)
 		if err != nil {
 			s.cleanupPaths(cleanupFiles)
